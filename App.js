@@ -1,26 +1,48 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function App() {
+import ListeScreen from './src/screens/ListeScreen';
+import DetayScreen from './src/screens/DetayScreen';
+import KaydedilenlerScreen from './src/screens/KaydedilenlerScreen';
+
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+
+function Sekmeler() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Yarış Oyunları</Text>
-      <Text>Ücretsiz yarış oyunları (FreeToGame)</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+          if (route.name === 'Liste') {
+            iconName = focused ? 'car-sport' : 'car-sport-outline';
+          } else if (route.name === 'Kaydedilenler') {
+            iconName = focused ? 'bookmark' : 'bookmark-outline';
+          }
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+        tabBarActiveTintColor: 'tomato',
+        tabBarInactiveTintColor: 'gray',
+      })}
+    >
+      <Tab.Screen name="Liste" component={ListeScreen} options={{ title: 'Yarış Oyunları' }} />
+      <Tab.Screen name="Kaydedilenler" component={KaydedilenlerScreen} />
+    </Tab.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-});
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
+        <Stack.Screen name="Detay" component={DetayScreen} />
+      </Stack.Navigator>
+      <StatusBar style="auto" />
+    </NavigationContainer>
+  );
+}
