@@ -1,17 +1,43 @@
-import { View, Text, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  ScrollView,
+  Button,
+  Linking,
+  StyleSheet,
+} from 'react-native';
 
 export default function DetayScreen({ route }) {
+  // Seçilen oyun navigasyon parametresiyle gelir (global değişken yok)
   const { oyun } = route.params;
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Detay ekranı</Text>
-      <Text>{oyun.title}</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Image source={{ uri: oyun.thumbnail }} style={styles.resim} />
+      <Text style={styles.baslik}>{oyun.title}</Text>
+      <Text style={styles.aciklama}>{oyun.short_description}</Text>
+
+      <Text style={styles.bilgi}>Platform: {oyun.platform}</Text>
+      <Text style={styles.bilgi}>Yayıncı: {oyun.publisher}</Text>
+      <Text style={styles.bilgi}>Çıkış tarihi: {oyun.release_date}</Text>
+
+      <View style={styles.dugme}>
+        <Button
+          title="Oyun sayfasını aç"
+          color="tomato"
+          onPress={() => Linking.openURL(oyun.game_url)}
+        />
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  text: { fontSize: 18, marginBottom: 12 },
+  container: { padding: 16 },
+  resim: { width: '100%', height: 200, borderRadius: 8 },
+  baslik: { fontSize: 22, fontWeight: 'bold', marginTop: 12 },
+  aciklama: { fontSize: 15, marginVertical: 10, lineHeight: 21 },
+  bilgi: { fontSize: 14, color: '#444', marginBottom: 4 },
+  dugme: { marginTop: 16 },
 });

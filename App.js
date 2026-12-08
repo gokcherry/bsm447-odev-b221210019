@@ -11,7 +11,7 @@ import KaydedilenlerScreen from './src/screens/KaydedilenlerScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-
+// Alt sekmeler: Liste ve Kaydedilenler
 function Sekmeler() {
   return (
     <Tab.Navigator
@@ -35,12 +35,17 @@ function Sekmeler() {
   );
 }
 
+// Stack: sekmeler altta, Detay onların üstünde açılır
 export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
-        <Stack.Screen name="Detay" component={DetayScreen} />
+        <Stack.Screen
+          name="Detay"
+          component={DetayScreen}
+          options={({ route }) => ({ title: route.params.oyun.title })}
+        />
       </Stack.Navigator>
       <StatusBar style="auto" />
     </NavigationContainer>
