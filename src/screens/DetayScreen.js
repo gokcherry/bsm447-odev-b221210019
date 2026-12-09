@@ -7,10 +7,13 @@ import {
   Linking,
   StyleSheet,
 } from 'react-native';
+import { useKayitlar } from '../KayitContext';
 
 export default function DetayScreen({ route }) {
   // Seçilen oyun navigasyon parametresiyle gelir (global değişken yok)
   const { oyun } = route.params;
+  const { kaydet, cikar, kayitliMi } = useKayitlar();
+  const kayitli = kayitliMi(oyun.id);
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -21,6 +24,14 @@ export default function DetayScreen({ route }) {
       <Text style={styles.bilgi}>Platform: {oyun.platform}</Text>
       <Text style={styles.bilgi}>Yayıncı: {oyun.publisher}</Text>
       <Text style={styles.bilgi}>Çıkış tarihi: {oyun.release_date}</Text>
+
+      <View style={styles.dugme}>
+        <Button
+          title={kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          color={kayitli ? 'gray' : 'green'}
+          onPress={() => (kayitli ? cikar(oyun.id) : kaydet(oyun))}
+        />
+      </View>
 
       <View style={styles.dugme}>
         <Button

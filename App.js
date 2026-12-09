@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import ListeScreen from './src/screens/ListeScreen';
 import DetayScreen from './src/screens/DetayScreen';
 import KaydedilenlerScreen from './src/screens/KaydedilenlerScreen';
+import { KayitProvider } from './src/KayitContext';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -29,7 +30,11 @@ function Sekmeler() {
         tabBarInactiveTintColor: 'gray',
       })}
     >
-      <Tab.Screen name="Liste" component={ListeScreen} options={{ title: 'Yarış Oyunları' }} />
+      <Tab.Screen
+        name="Liste"
+        component={ListeScreen}
+        options={{ title: 'Yarış Oyunları' }}
+      />
       <Tab.Screen name="Kaydedilenler" component={KaydedilenlerScreen} />
     </Tab.Navigator>
   );
@@ -38,16 +43,22 @@ function Sekmeler() {
 // Stack: sekmeler altta, Detay onların üstünde açılır
 export default function App() {
   return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
-        <Stack.Screen
-          name="Detay"
-          component={DetayScreen}
-          options={({ route }) => ({ title: route.params.oyun.title })}
-        />
-      </Stack.Navigator>
-      <StatusBar style="auto" />
-    </NavigationContainer>
+    <KayitProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
+            name="Sekmeler"
+            component={Sekmeler}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Detay"
+            component={DetayScreen}
+            options={({ route }) => ({ title: route.params.oyun.title })}
+          />
+        </Stack.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    </KayitProvider>
   );
 }
