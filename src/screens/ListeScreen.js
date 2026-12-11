@@ -88,6 +88,7 @@ export default function ListeScreen({ navigation }) {
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
       />
+      <Text style={styles.atif}>Veri: FreeToGame.com</Text>
     </View>
   );
 }
@@ -123,4 +124,11 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   rozetYazi: { color: '#fff', fontSize: 11, fontWeight: 'bold' },
+  atif: {
+    textAlign: 'center',
+    fontSize: 12,
+    color: 'gray',
+    paddingVertical: 6,
+    backgroundColor: '#f5f5f5',
+  },
 });
