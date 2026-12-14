@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.b221210019.yarisoyunlari",
       "adaptiveIcon": {
         "backgroundColor": "#191D28",
         "foregroundImage": "./assets/android-icon-foreground.png",
