@@ -19,6 +19,9 @@ function Sekmeler() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
+        headerStyle: { backgroundColor: '#FF5A5F' },
+        headerTintColor: '#FFFFFF',
+        headerTitleStyle: { fontWeight: '800', fontSize: 20 },
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
           if (route.name === 'Liste') {
@@ -28,21 +31,45 @@ function Sekmeler() {
           }
           return <Ionicons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: 'tomato',
-        tabBarInactiveTintColor: 'gray',
+        tabBarActiveTintColor: '#FF5A5F',
+        tabBarInactiveTintColor: '#8D99AE',
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 2,
+          borderTopColor: '#FFE08A',
+          height: 66,
+        },
+        tabBarItemStyle: {
+          paddingVertical: 4,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '700',
+          marginBottom: 4,
+        },
       })}
     >
       <Tab.Screen
         name="Liste"
         component={ListeScreen}
-        options={{ title: 'Yarış Oyunları' }}
+        options={{
+          title: '🏁 Yarış Oyunları',
+          tabBarLabel: 'Oyunlar',
+        }}
       />
       <Tab.Screen
         name="Kaydedilenler"
         component={KaydedilenlerScreen}
         options={{
+          title: '⭐ Kaydedilenler',
+          tabBarLabel: 'Kaydedilenler',
           // Ek kural 10: Kaydedilenler sekmesinde kayıt sayısı rozeti
           tabBarBadge: kayitlar.length > 0 ? kayitlar.length : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: '#FFD166',
+            color: '#1D3557',
+            fontWeight: '800',
+          },
         }}
       />
     </Tab.Navigator>
@@ -54,7 +81,13 @@ export default function App() {
   return (
     <KayitProvider>
       <NavigationContainer>
-        <Stack.Navigator>
+        <Stack.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: '#FF5A5F' },
+            headerTintColor: '#FFFFFF',
+            headerTitleStyle: { fontWeight: '800', fontSize: 18 },
+          }}
+        >
           <Stack.Screen
             name="Sekmeler"
             component={Sekmeler}
@@ -66,7 +99,7 @@ export default function App() {
             options={({ route }) => ({ title: route.params.oyun.title })}
           />
         </Stack.Navigator>
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
       </NavigationContainer>
     </KayitProvider>
   );
