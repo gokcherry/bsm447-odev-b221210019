@@ -24,6 +24,12 @@
     "plugins": [
       "expo-status-bar",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "bd6dfe4a-a016-4102-848c-2c7eb56647ca"
+      }
+    },
+    "owner": "gokcherry"
   }
 }

@@ -28,12 +28,15 @@ npx expo start
 
 ## Ekran görüntüleri
 
-_Eklenecek._
+| Liste | Detay | Kaydedilenler |
+|---|---|---|
+| <img src="screenshots/01-liste.jpg" alt="Liste ekranı" width="240" /> | <img src="screenshots/02-detay.jpg" alt="Detay ekranı" width="240" /> | <img src="screenshots/03-kaydedilenler.jpg" alt="Kaydedilenler ekranı" width="240" /> |
 
 ## APK
 
-_Eklenecek._
+- [Android APK indir (EAS Preview)](https://expo.dev/artifacts/eas/aIET44Wy25ZrEG6Vh3gevTaH5p60m0EWKa6ZdLNu568.apk)
+- [EAS Build sayfası](https://expo.dev/accounts/gokcherry/projects/bsm447-odev-b221210019/builds/4c41fe52-dea8-4628-905c-ca88e15e2b84)
 
 ## Ekran kaydı
 
-_Eklenecek._
+[Uygulama ekran kaydını izle (Google Drive)](https://drive.google.com/file/d/1BAIGSDeqWZjQx1Lg2amdZgugdckQAbYS/view?usp=drive_link)

@@ -37,15 +37,10 @@ function Sekmeler() {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 2,
           borderTopColor: '#FFE08A',
-          height: 66,
-        },
-        tabBarItemStyle: {
-          paddingVertical: 4,
         },
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '700',
-          marginBottom: 4,
         },
       })}
     >
